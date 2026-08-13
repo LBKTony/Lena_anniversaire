@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux anniversaire Lena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #14151f;
+    --bg-panel: #1c1e2b;
+    --gold: #e3b23c;
+    --rose: #d88c9a;
+    --ink: #f2ede1;
+    --muted: #8d8fa3;
+    --line: rgba(242,237,225,0.14);
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'Jost', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: radial-gradient(ellipse at 50% -10%, #22243a 0%, var(--bg-deep) 55%);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x:hidden;
+  }
+  /* --- champ d'étoiles --- */
+  #stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+  }
+  .star{
+    position:absolute; width:2px; height:2px; background:var(--ink);
+    border-radius:50%; opacity:0.5; animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{opacity:.15} 50%{opacity:.85} }
+
+  section{ position:relative; z-index:1; padding: 7vh 6vw; }
+
+  /* --- HERO --- */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; gap:2.2rem;
+  }
+  .eyebrow{
+    font-family:var(--sans); letter-spacing:.35em; text-transform:uppercase;
+    font-size:.72rem; color:var(--rose); font-weight:500;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:600; font-style:italic;
+    font-size:clamp(2.6rem, 8vw, 5.2rem); line-height:1.05;
+    color:var(--ink);
+  }
+  .hero h1 span{ color:var(--gold); font-style:normal; }
+  .hero .sub{
+    max-width:34ch; color:var(--muted); font-size:1rem; line-height:1.6;
+  }
+
+  .photo-slot{
+    border:1px dashed var(--line); border-radius:2px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:.78rem; letter-spacing:.08em;
+    text-transform:uppercase; text-align:center; padding:1rem;
+    background: rgba(242,237,225,0.02);
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .photo-slot:hover{ border-color:var(--gold); background: rgba(227,178,60,0.04); }
+  .photo-slot span{ opacity:.7; max-width:16ch; }
+  .photo-slot{ overflow:hidden; }
+  .photo-slot img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+
+  .hero .photo-slot{ width:min(60vw,220px); aspect-ratio:1/1; border-radius:50%; }
+
+  /* --- ligne de séparation --- */
+  .divider{
+    width:1px; height:60px; background:linear-gradient(var(--line), transparent);
+    margin: 0 auto;
+  }
+
+  /* --- MESSAGE --- */
+  .message{
+    max-width:640px; margin:0 auto; text-align:center;
+    display:flex; flex-direction:column; gap:1.6rem;
+  }
+  .message .label, section .label{
+    font-family:var(--sans); letter-spacing:.3em; text-transform:uppercase;
+    font-size:.7rem; color:var(--gold); font-weight:500; text-align:center;
+  }
+  .text-slot{
+    border:1px dashed var(--line); border-radius:6px; padding:2rem 1.6rem;
+    color:var(--muted); font-family:var(--serif); font-size:1.3rem;
+    font-style:italic; line-height:1.7; min-height:120px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+
+  /* --- RAISONS --- */
+  .reasons{ max-width:900px; margin:0 auto; }
+  .reasons h2{
+    font-family:var(--serif); font-style:italic; font-weight:500;
+    text-align:center; font-size:clamp(1.8rem,4vw,2.6rem); margin: .6rem 0 3rem;
+  }
+  .reasons-grid{
+    display:grid; grid-template-columns: repeat(2,1fr); gap:1.4rem;
+  }
+  @media(max-width:640px){ .reasons-grid{grid-template-columns:1fr;} }
+  .reason-card{
+    border:1px dashed var(--line); border-radius:6px; padding:1.6rem;
+    min-height:100px; color:var(--muted); font-size:.92rem; line-height:1.6;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background: rgba(242,237,225,0.02);
+  }
+
+  /* --- GALERIE --- */
+  .gallery h2{
+    font-family:var(--serif); font-style:italic; font-weight:500; text-align:center;
+    font-size:clamp(1.8rem,4vw,2.6rem); margin: .6rem 0 3rem;
+  }
+  .gallery-grid{
+    max-width:1000px; margin:0 auto;
+    display:grid; grid-template-columns: repeat(3,1fr); gap:1rem;
+  }
+  @media(max-width:640px){ .gallery-grid{grid-template-columns: repeat(2,1fr);} }
+  .gallery-grid .photo-slot{ aspect-ratio:4/5; border-radius:4px; }
+  .gallery-grid .photo-slot:nth-child(3n+2){ margin-top:1.6rem; }
+
+  /* --- BOUGIES / VŒU --- */
+  .wish{ text-align:center; display:flex; flex-direction:column; align-items:center; gap:2.2rem; }
+  .wish h2{
+    font-family:var(--serif); font-style:italic; font-weight:500;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+  }
+  .wish p{ color:var(--muted); max-width:38ch; font-size:.92rem; }
+  .candles{ display:flex; gap:1.4rem; }
+  .candle{ cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0; }
+  .flame{
+    width:10px; height:16px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff2c4, var(--gold) 60%, transparent 100%);
+    filter: blur(.2px);
+    animation: flicker 1.6s ease-in-out infinite;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  @keyframes flicker{ 0%,100%{ transform: scaleY(1) translateX(0);} 50%{ transform: scaleY(1.12) translateX(1px);} }
+  .stick{ width:6px; height:46px; background: linear-gradient(var(--rose), #b96b7a); border-radius:2px; }
+  .base{ width:26px; height:8px; background: var(--bg-panel); border:1px solid var(--line); border-radius:2px; margin-top:-1px; }
+  .candle.out .flame{ opacity:0; transform: translateY(6px) scale(.4); }
+  .wish-note{ font-family:var(--serif); font-style:italic; color:var(--gold); font-size:1.05rem; min-height:1.6em; opacity:0; transition:opacity .5s ease; }
+  .wish-note.show{ opacity:1; }
+
+  /* --- LETTRE FINALE --- */
+  .letter{ max-width:600px; margin:0 auto; text-align:center; }
+  .letter .text-slot{ min-height:220px; font-size:1.15rem; }
+  .signature-slot{
+    margin-top:1.4rem; border:1px dashed var(--line); border-radius:6px;
+    padding:.9rem; color:var(--muted); font-size:.8rem; max-width:220px;
+    margin-inline:auto; text-transform:uppercase; letter-spacing:.08em;
+  }
+
+  footer{ text-align:center; padding: 4rem 6vw 3rem; color:var(--muted); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<section class="hero">
+  <p class="eyebrow">14 août 2009</p>
+  <div class="photo-slot"><img src="1.jpg"></div>
+  <h1>Joyeux anniversaire,<br><span>Léna</span> ✧</h1>
+  <p class="sub">Petite lapinette, petit nain, lenainxy</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="message">
+  <p class="label">Pour toi</p>
+  <div class="text-slot">En ce jour de 14 août 2026, tu me rattrapes en terme d'âge, car oui aujourd'hui c'est ton anniversaire et tu as 17 ans. Alors je te souhaite un excellent anniversaire avec beaucoup de bonheur et de cadeaux rien que pour toi en ce jour spécial. Tu deviens encore plus grande aujourd'hui ma petite Lena.</div>
+</section>
+
+<section class="reasons">
+  <h2>Quelques raisons, parmi d'autres</h2>
+  <div class="reasons-grid">
+    <div class="reason-card">Parce que tu comptes pour moi depuis plus d'un an.</div>
+    <div class="reason-card">Parce que sans toi ma vie ne serait plus la même.</div>
+    <div class="reason-card">Parce que tu es la première à qui je pense quand quelque chose de bien m'arrive.</div>
+    <div class="reason-card">Parce que j'ai encore plein de choses à vivre avec toi.</div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Petits souvenirs</h2>
+  <div class="gallery-grid">
+    <div class="photo-slot"><img src="2.jpg"></div>
+    <div class="photo-slot"><img src="3.jpg"></div>
+    <div class="photo-slot"><img src="4.jpg"></div>
+    <div class="photo-slot"><img src="5.jpg"></div>
+    <div class="photo-slot"><img src="6.jpg"></div>
+    <div class="photo-slot"><img src="7.jpg"></div>
+  </div>
+</section>
+
+<section class="wish">
+  <h2>Fais un vœu</h2>
+  <p>Souffle les bougies (clique dessus), une par une.</p>
+  <div class="candles" id="candles">
+    <div class="candle"><div class="flame"></div><div class="stick"></div><div class="base"></div></div>
+    <div class="candle"><div class="flame"></div><div class="stick"></div><div class="base"></div></div>
+    <div class="candle"><div class="flame"></div><div class="stick"></div><div class="base"></div></div>
+  </div>
+  <p class="wish-note" id="wishNote">J'espère que tes voeux vont se réaliser, les miens se réaliseront aussi un jour peut-être, au moins un dans une semaine.</p>
+</section>
+
+<section class="letter">
+  <p class="label">Un dernier mot</p>
+ <div class="photo-slot"><img src="poeme.jpg" alt=""></div>
+  <div class="signature-slot">Par Anthony-</div>
+</section>
+
+<footer>fait avec le cœur, à distance</footer>
+
+<script>
+  // champ d'étoiles généré
+  const starsContainer = document.getElementById('stars');
+  const starCount = 90;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    s.style.width = s.style.height = (Math.random()*1.5+1)+'px';
+    starsContainer.appendChild(s);
+  }
+
+  // bougies interactives
+  const candles = document.querySelectorAll('.candle');
+  const wishNote = document.getElementById('wishNote');
+  candles.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      c.classList.add('out');
+      const allOut = Array.from(candles).every(cc=>cc.classList.contains('out'));
+      if(allOut){ wishNote.classList.add('show'); }
+    });
+  });
+</script>
+
+</body>
+</html>
